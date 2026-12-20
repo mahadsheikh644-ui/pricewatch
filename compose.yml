@@ -1,0 +1,57 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    REDIS_URL: redis://redis:6379/0
+    DATABASE_URL: sqlite:////app/data/pricewatch.db
+    DEMO_SHOP_URL: http://web:8000/demo-shop
+  volumes:
+    - data:/app/data
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *app
+    ports:
+      - "8002:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      start_period: 10s
+
+  # Checks the product pages.
+  worker:
+    <<: *app
+    command: celery -A app.tasks worker --concurrency 2 --loglevel INFO
+    depends_on:
+      redis: { condition: service_healthy }
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.tasks inspect ping -d celery@$$HOSTNAME --timeout 5"]
+      interval: 30s
+      timeout: 15s
+      start_period: 20s
+
+  # Every minute, queues the products that are due for a check.
+  beat:
+    <<: *app
+    command: celery -A app.tasks beat --loglevel INFO --schedule /tmp/celerybeat-schedule
+    depends_on:
+      redis: { condition: service_healthy }
+    healthcheck:  # beat rewrites its schedule file every few minutes while it runs
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/celerybeat-schedule) )) -lt 600"]
+      interval: 30s
+      start_period: 30s
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  data:
