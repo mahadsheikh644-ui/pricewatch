@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Add product · PriceWatch{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <h2 style="margin-top:0">Watch a product</h2>
+  {% if error %}<div class="msg bad">{{ error }}</div>{% endif %}
+  {% if test %}<div class="msg {{ 'ok' if test.ok else 'bad' }}">{{ test.message }}</div>{% endif %}
+  <form method="post" action="/products">
+    <label>Name</label><input type="text" name="name" value="{{ form.name or '' }}" required>
+    <label>Product page address</label><input type="url" name="url" value="{{ form.url or '' }}" placeholder="https://" required>
+    <label>Target price <span class="hint">optional: alert when the price reaches this</span></label>
+    <input type="text" name="target_price" value="{{ form.target_price or '' }}" inputmode="decimal">
+    <label>CSS selector <span class="hint">optional: only if the price isn't found automatically, e.g. span.price</span></label>
+    <input type="text" name="css_selector" value="{{ form.css_selector or '' }}">
+    <p class="row"><button class="btn ghost" name="action" value="test">Test it</button><button class="btn" name="action" value="save">Save and start watching</button></p>
+  </form>
+</div>
+{% endblock %}

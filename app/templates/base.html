@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PriceWatch{% endblock %}</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --brand:#0f766e; --down:#047857; --up:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; color:var(--ink); background:#f8fafc; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; }
+  .wrap { max-width:1000px; margin:0 auto; padding:14px 20px; }
+  a { color:var(--brand); text-decoration:none; } a:hover { text-decoration:underline; }
+  .logo { font-weight:700; font-size:18px; color:var(--ink); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin:18px 0; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .muted { color:var(--muted); font-size:13px; }
+  .down { color:var(--down); } .up { color:var(--up); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; background:#f1f5f9; }
+  .tag.bad { background:#fee2e2; color:var(--up); } .tag.good { background:#d1fae5; color:var(--down); }
+  .btn { display:inline-block; border:1px solid var(--brand); background:var(--brand); color:#fff;
+         padding:7px 14px; border-radius:8px; font:inherit; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--brand); } .btn.danger { background:#fff; color:var(--up); border-color:var(--up); }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=text], input[type=url] { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+  .hint { font-weight:400; color:var(--muted); font-size:13px; }
+  .msg { padding:10px 12px; border-radius:8px; margin:12px 0; }
+  .msg.ok { background:#d1fae5; } .msg.bad { background:#fee2e2; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  svg.spark polyline { fill:none; stroke:var(--brand); stroke-width:1.5; }
+  svg.chart polyline { fill:none; stroke:var(--brand); stroke-width:2; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">PriceWatch</a><a class="btn" href="/products/new">+ Add product</a></div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

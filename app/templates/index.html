@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <table>
+    <tr><th>Product</th><th class="num">Price</th><th class="num">Last change</th><th>Last 60 checks</th><th class="num">Target</th><th>Status</th></tr>
+    {% for p in products %}
+    {% set prices = p.checks | selectattr("price") | map(attribute="price") | list %}
+    {% set change = last_change(prices) %}
+    <tr>
+      <td><a href="/products/{{ p.id }}">{{ p.name }}</a><div class="muted">{{ p.url | truncate(48) }}</div></td>
+      <td class="num">{{ p.last_price | money(p.currency) }}</td>
+      <td class="num">
+        {% if change is not none %}
+          <span class="{{ 'down' if change < 0 else 'up' }}">{{ '%+.1f' | format(change) }}%</span>
+        {% else %}<span class="muted">-</span>{% endif %}
+      </td>
+      <td>{% set pts = sparkline(prices[-60:]) %}{% if pts %}<svg class="spark" width="120" height="28"><polyline points="{{ pts }}"/></svg>{% endif %}</td>
+      <td class="num">{{ p.target_price | money(p.currency) }}</td>
+      <td>
+        {% if not p.active %}<span class="tag">Paused</span>
+        {% elif p.last_error %}<span class="tag bad" title="{{ p.last_error }}">Can't read price</span>
+        {% elif p.target_price and p.last_price and p.last_price <= p.target_price %}<span class="tag good">At target</span>
+        {% else %}<span class="tag">Watching</span>{% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">Nothing watched yet. <a href="/products/new">Add a product</a>.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Latest alerts</h3>
+  {% for a in alerts %}
+    <p><span class="tag {{ 'bad' if a.kind == 'broken' else 'good' }}">{{ {'drop': 'Price drop', 'target': 'Target reached', 'broken': 'Problem'}[a.kind] }}</span>
+    {{ a.message.split('\n')[0] }} <span class="muted">{{ a.created_at.strftime('%d %b %H:%M') }} UTC · {{ a.sent_to or 'dashboard only' }}</span></p>
+  {% else %}<p class="muted">No alerts yet. You'll get one when a price drops or reaches your target.</p>{% endfor %}
+</div>
+{% endblock %}
