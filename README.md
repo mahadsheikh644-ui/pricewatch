@@ -97,9 +97,7 @@ products by itself.
 - Some big shops block bots. Respecting that is deliberate; an official API or feed is the way in.
 - One user. SQLite is fine for thousands of products; set `DATABASE_URL` to PostgreSQL for more.
 
-## What I can build for you
+## Need prices watched?
 
-**Price monitoring for your shop or your buying.** Know within the hour when a competitor changes a
-price, when a supplier's price drops, or when a product you resell gets cheaper, with alerts on
-Telegram, email or WhatsApp and a weekly price report. I can also build scrapers that collect
-listings, stock levels or reviews into a spreadsheet or database on a schedule.
+I can set this up for the shops and products you care about. I also write scrapers that collect
+listings or stock levels into a spreadsheet.
