@@ -1,5 +1,7 @@
 # PriceWatch
 
+[![Tests](https://github.com/mahadsheikh644-ui/pricewatch/actions/workflows/ci.yml/badge.svg)](https://github.com/mahadsheikh644-ui/pricewatch/actions/workflows/ci.yml)
+
 **Track competitors' prices and get a Telegram or email alert when a price drops.**
 Add a product page from any online shop, set a target price if you like, and PriceWatch checks it
 on a schedule, keeps the history, and tells you when it matters: a drop, your target reached, or a
